@@ -3,10 +3,7 @@ package com.ermapsh.razorpay.operations.entity;
 
 import com.ermapsh.razorpay.common.entity.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table
@@ -14,6 +11,7 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class SettlementPayment extends BaseEntity {
 
     @EmbeddedId

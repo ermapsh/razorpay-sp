@@ -3,10 +3,8 @@ package com.ermapsh.razorpay.merchant.service.impl;
 
 import com.ermapsh.razorpay.common.exception.ResourceNotFoundException;
 import com.ermapsh.razorpay.common.util.RandomizerUtil;
-import com.ermapsh.razorpay.merchant.api.MerchantWebhookApi;
 import com.ermapsh.razorpay.merchant.dto.request.UpdateWebhookConfigRequest;
 import com.ermapsh.razorpay.merchant.dto.response.WebhookConfigResponse;
-import com.ermapsh.razorpay.common.dto.WebhookTarget;
 import com.ermapsh.razorpay.merchant.entity.Merchant;
 import com.ermapsh.razorpay.merchant.entity.MerchantWebhookConfig;
 import com.ermapsh.razorpay.merchant.mapper.WebhookConfigMapper;
@@ -28,7 +26,7 @@ import java.util.UUID;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional
-public class WebhookConfigServiceImpl implements WebhookConfigService, MerchantWebhookApi {
+public class WebhookConfigServiceImpl implements WebhookConfigService {
 
     private final MerchantRepository merchantRepository;
     private final MerchantWebhookConfigRepository webhookConfigRepository;
@@ -123,20 +121,5 @@ public class WebhookConfigServiceImpl implements WebhookConfigService, MerchantW
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "Webhook configuration: " + configId));
-    }
-
-    @Override
-    public List<WebhookTarget> getActiveConfigsForEvent(UUID merchantId, String eventType) {
-
-        return webhookConfigRepository.findByMerchant_IdAndEnabledTrue(merchantId).stream().
-                filter(config -> config.isSubscribedTo(eventType)).
-                map(config -> {
-                    byte [] cipherBytes = Base64.getDecoder().decode(config.getWebhookSecret());
-                    byte[] decryptedSecretBytes = bytesEncryptor.decrypt(cipherBytes);
-                    return new WebhookTarget(config.getId(), config.getTargetUrl(),
-                            new String(decryptedSecretBytes, StandardCharsets.UTF_8)
-                    );
-                }).
-                toList();
     }
 }
