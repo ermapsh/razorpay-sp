@@ -76,4 +76,6 @@ public class Payment extends BaseEntity {
     private LocalDateTime failedAt;
 
     private LocalDateTime refundedAt;
+
+    private LocalDateTime settledAt;
 }
