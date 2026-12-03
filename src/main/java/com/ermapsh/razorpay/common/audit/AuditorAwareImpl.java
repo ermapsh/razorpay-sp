@@ -2,7 +2,6 @@ package com.ermapsh.razorpay.common.audit;
 
 
 import com.ermapsh.razorpay.merchant.security.MerchantContext;
-import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.stereotype.Component;
